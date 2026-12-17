@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="{{ langue() }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="{{ generateur }} {{ version }}">
+<title>{% block titre_page %}{% endblock %}</title>
+{% if polices_css %}<style id="polices">{{ polices_css }}</style>
+{% endif %}
+<style>
+{% include feuille %}
+</style>
+{% if app is defined and app %}<style>
+{% include "app.css" %}
+</style>{% endif %}
+</head>
+<body class="style-{{ style }}">
+{% if app is defined and app %}{% include "barre_app.html" %}{% endif %}
+<div class="feuille">
+<header class="entete">
+  <div class="cadre">
+    {% block entete %}{% endblock %}
+  </div>
+</header>
+<main class="cadre">
+{% block contenu %}{% endblock %}
+</main>
+<footer class="pied cadre">
+  {% block pied %}{% endblock %}
+  <p>{{ TM("Page produite par <strong>{generateur}</strong> {version} le {date}. Outil indépendant, ni affilié ni approuvé par Clark Labs (éditeur de TerrSet).", generateur=generateur, version=version, date=date()) }}</p>
+</footer>
+</div>
+<div id="bulle" class="bulle" role="tooltip" hidden></div>
+<script>
+{% include "interactions.js" %}
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block titre_page %}{{ T("terrset2html · mettre en forme un export TerrSet") }}{% endblock %}
+{% block entete %}
+  <p class="surtitre">TerrSet · {{ T("mise en forme des résultats") }}</p>
+  <h1>terrset2html</h1>
+  <p class="sous-titre">{{ T("Déposez un fichier HTML enregistré par TerrSet, récupérez une page lisible.") }}</p>
+{% endblock %}
+{% block contenu %}
+{% if erreurs %}
+<div class="erreurs" role="alert"><strong>{{ T("Rien n'a pu être mis en forme.") }}</strong>
+  <ul>{% for f, raison in erreurs %}<li>{% if f %}<code>{{ f }}</code>{{ deux_points() }}{% endif %}{{ raison }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+<form class="bloc" id="b1" method="post" action="/convertir" enctype="multipart/form-data">
+  <input type="hidden" name="langue" value="{{ langue() }}">
+  <div class="bloc-tete"><h2>{{ T("Export TerrSet") }}</h2></div>
+  <label class="depot" id="depot">
+    <input type="file" name="exports" id="exports" accept=".html,.htm,text/html" multiple required>
+    <svg class="icone" viewBox="0 0 48 56" aria-hidden="true"><path d="M6 2h24l12 12v40H6z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/><path d="M30 2v12h12" fill="none" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/><path d="M24 44V24m-7 7 7-7 7 7" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="grand">{{ T("Glissez ici l'export HTML de TerrSet") }}</span>
+    <span class="petit">{{ T("ou cliquez pour le choisir · plusieurs fichiers à la fois possibles · {n} Mo au plus", n=taille_max) }}</span>
+  </label>
+
+  <div class="options">
+    <fieldset class="option">
+      <legend>{{ T("Style de la page") }}</legend>
+      <div class="cartes">
+        {% for s in styles %}{% set d = {"latex": ("LaTeX", "Latin Modern"), "tallinn": ("Tallinn", "Carlito")}.get(s, (s, "")) %}
+        <label class="carte carte-{{ s }}">
+          <input type="radio" name="style" value="{{ s }}"{% if s == options.style %} checked{% endif %}>
+          <span class="apercu">Aa</span>
+          <span class="carte-texte"><strong>{{ d[0] }}</strong><small>{{ d[1] }}</small></span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset class="option">
+      <legend>{{ T("Couleurs des matrices") }}</legend>
+      <div class="nuancier">
+        <label class="teinte" title="{{ T("rouge pour les matrices de confusion, vert pour les tableaux croisés") }}">
+          <input type="radio" name="palette" value=""{% if not options.palette %} checked{% endif %}>
+          <span class="degrade" style="background:linear-gradient(90deg,{{ palettes['rouge'][1] }},{{ palettes['rouge'][7] }} 50%,{{ palettes['vert'][7] }} 50%,{{ palettes['vert'][1] }})"></span>
+          <span class="nom">{{ T("auto") }}</span>
+        </label>
+        {% for p, couleurs in palettes.items() %}
+        <label class="teinte">
+          <input type="radio" name="palette" value="{{ p }}"{% if p == options.palette %} checked{% endif %}>
+          <span class="degrade" style="background:linear-gradient(90deg,{{ couleurs|join(',') }})"></span>
+          <span class="nom">{{ T(p) }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset class="option">
+      <legend>{{ T("Noms des classes") }} <span class="facultatif">{{ T("facultatif") }}</span></legend>
+      <div class="fichier-classes">
+        <label class="bouton-fichier">
+          <input type="file" name="classes" id="classes" accept=".toml">
+          {{ T("Choisir un fichier") }}
+        </label>
+        <span class="nom-fichier" id="nom-classes">{{ T("aucun fichier") }}</span>
+        <button type="button" class="effacer" id="effacer-classes" hidden title="{{ T("Retirer ce fichier") }}" aria-label="{{ T("Retirer ce fichier") }}">×</button>
+      </div>
+      <p class="aide">{{ TM("Un <code>classes.toml</code> donne un nom et une couleur à chaque numéro de classe.") }}</p>
+    </fieldset>
+  </div>
+  <noscript><p><button type="submit">{{ T("Mettre en forme") }}</button></p></noscript>
+</form>
+
+<section class="bloc">
+  <div class="bloc-tete"><h2>{{ T("Mode d'emploi") }}</h2></div>
+  <ol class="etapes">
+    <li>{{ TM("Dans TerrSet, ouvrez le résultat du module (ERRMAT, DECISIONFOREST, MAKESIG, AREA, CROSSTAB, PCA…) et enregistrez-le avec <em>Save to File</em>.") }}</li>
+    <li>{{ TM("Déposez le fichier ci-dessus : la page mise en forme s'ouvre aussitôt.") }}</li>
+    <li>{{ TM("Téléchargez chaque figure ou tableau en PNG ou en CSV, ou enregistrez la page entière : c'est un seul fichier HTML, lisible hors ligne.") }}</li>
+  </ol>
+  <p class="note">{{ TM('Les classes ne sont que des numéros dans les exports de TerrSet. Un fichier <code>classes.toml</code> leur donne un nom et une couleur, par exemple <code>[classes.1]</code> puis <code>nom = "Eau"</code> et <code>couleur = "#2166AC"</code>. Les fichiers déposés sont lus sur cet ordinateur et ne sont pas conservés.') }}</p>
+</section>
+
+{% if recents %}
+<section class="bloc">
+  <div class="bloc-tete"><h2>{{ T("Mis en forme pendant cette session") }}</h2></div>
+  <div class="defile"><table class="donnees">
+    <thead><tr><th>{{ T("Export") }}</th><th>{{ T("Module") }}</th><th>{{ T("Chiffres clés") }}</th></tr></thead>
+    <tbody>{% for x in recents %}<tr><td><a href="{{ x.lien }}">{{ x.r.fichier }}</a></td><td><span class="etiquette">{{ x.r.module }}</span></td>
+      <td>{% for c in x.r.chiffres[:2] %}<span class="mini">{{ c.libelle }}{{ deux_points() }}<strong>{{ c.valeur }}</strong></span>{% endfor %}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
+<script>
+(function () {
+  var depot = document.getElementById("depot"), champ = document.getElementById("exports"), form = depot.closest("form");
+  function envoyer() {
+    if (!champ.files.length) return;
+    depot.classList.add("envoi");
+    depot.querySelector(".grand").textContent = champ.files.length > 1
+      ? {{ T("{n} fichiers : mise en forme")|tojson }}.replace("{n}", champ.files.length)
+      : {{ T("{n} : mise en forme")|tojson }}.replace("{n}", function () { return champ.files[0].name; });
+    form.submit();
+  }
+  champ.addEventListener("change", envoyer);
+  ["dragenter", "dragover"].forEach(function (t) { depot.addEventListener(t, function (e) { e.preventDefault(); depot.classList.add("survol"); }); });
+  ["dragleave", "drop"].forEach(function (t) { depot.addEventListener(t, function (e) { e.preventDefault(); depot.classList.remove("survol"); }); });
+  depot.addEventListener("drop", function (e) { if (e.dataTransfer.files.length) { champ.files = e.dataTransfer.files; envoyer(); } });
+  var classes = document.getElementById("classes"), nomClasses = document.getElementById("nom-classes"), effacer = document.getElementById("effacer-classes");
+  function majClasses() {
+    var f = classes.files[0];
+    nomClasses.textContent = f ? f.name : {{ T("aucun fichier")|tojson }};
+    nomClasses.classList.toggle("choisi", !!f);
+    effacer.hidden = !f;
+  }
+  classes.addEventListener("change", majClasses);
+  effacer.addEventListener("click", function () { classes.value = ""; majClasses(); });
+  majClasses();
+  // déposer n'importe où dans la page
+  document.addEventListener("dragover", function (e) { e.preventDefault(); });
+  document.addEventListener("drop", function (e) { if (!depot.contains(e.target) && e.dataTransfer.files.length) { e.preventDefault(); champ.files = e.dataTransfer.files; envoyer(); } });
+})();
+</script>
+{% endblock %}
+{% block pied %}<p>terrset2html {{ version }}, {{ T("application locale. Les pages produites restent en mémoire jusqu'à l'arrêt de l'application.") }}</p>{% endblock %}

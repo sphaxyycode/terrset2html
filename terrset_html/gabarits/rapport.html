@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "sections.html" import section with context %}
+{% block titre_page %}{{ r.titre }} · TerrSet{% endblock %}
+{% block entete %}
+  {% if lien_index %}<a class="retour" href="{{ lien_index }}">{{ T("← Tous les rapports") }}</a>{% endif %}
+  <p class="surtitre">TerrSet · {{ r.module_libelle }}</p>
+  <h1>{{ r.titre }}</h1>
+  {% if r.sous_titre %}<p class="sous-titre">{{ r.sous_titre }}</p>{% endif %}
+{% endblock %}
+{% block contenu %}
+  {% if r.chiffres %}
+  <section class="chiffres" aria-label="{{ T("Chiffres clés") }}">
+    {% for c in r.chiffres %}
+    <div class="chiffre">
+      <span class="valeur">{{ c.valeur }}</span>
+      <span class="libelle">{{ c.libelle }}</span>
+      {% if c.detail %}<span class="detail">{{ c.detail }}</span>{% endif %}
+      <span class="origine origine-{{ 'calc' if 'calcul' in c.origine else 'terrset' }}">{{ c.origine }}</span>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% for a in r.avertissements %}<p class="encadre">{{ a }}</p>{% endfor %}
+  {% for s in r.sections %}{{ section(s, loop.index) }}{% endfor %}
+{% endblock %}
+{% block pied %}
+  <p>{{ TM("Export d'origine : <code>{f}</code>", f=r.fichier) }}{% if r.classes_source %}{{ TM(" · noms et couleurs des classes : <code>{f}</code>", f=r.classes_source) }}{% endif %}.
+  {{ T("Les valeurs marquées « TerrSet » sont lues dans l'export ; celles marquées « calculé » sont dérivées par terrset2html.") }}</p>
+{% endblock %}

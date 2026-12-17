@@ -1,0 +1,38 @@
+# Noms et couleurs des 7 classes d'occupation du sol du projet Tallinn (Landsat 7, 2011).
+# Les numéros sont ceux des classes dans TerrSet (fichier de signatures et images classées).
+# nom_en est facultatif : il sert aux pages en anglais (--langue en).
+
+[classes.1]
+nom = "Eau"
+nom_en = "Water"
+couleur = "#2166AC"
+
+[classes.2]
+nom = "Bâti dense / industriel"
+nom_en = "Dense built-up / industrial"
+couleur = "#E8414A"
+
+[classes.3]
+nom = "Bâti discontinu"
+nom_en = "Discontinuous built-up"
+couleur = "#F7B6D2"
+
+[classes.4]
+nom = "Forêt"
+nom_en = "Forest"
+couleur = "#0E4D24"
+
+[classes.5]
+nom = "Prairies et cultures"
+nom_en = "Grassland and cropland"
+couleur = "#E8C547"
+
+[classes.6]
+nom = "Sols nus et surfaces minérales"
+nom_en = "Bare soil and mineral surfaces"
+couleur = "#9A8F80"
+
+[classes.7]
+nom = "Tourbières et landes humides"
+nom_en = "Peatland and wet heath"
+couleur = "#7A2E7A"

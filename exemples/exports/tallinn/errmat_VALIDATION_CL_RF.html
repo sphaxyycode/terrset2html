@@ -1,0 +1,246 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>ErrMat Results</title>
+<style type="text/css">
+BODY { margin: 5em }
+table,th,td
+{
+border:1px solid gray;
+border-collapse:collapse;
+padding: 0.25em 1em;
+text-align:right;
+}
+tr.fitTable
+{
+border: 1px solid gray;
+text-align:center;
+vertical-align:middle;
+}
+td.fitWide{width:100px;}
+.clsCaption {width:310px; text-align:left;}
+.clsStat {width:120px; text-align: left;}
+.Center{text-align: center;}
+.left{text-align: left;}
+.no_borders {border: none}
+</style>
+</head>
+<body>
+<h2>Error Matrix Analysis of VALIDATION (columns : truth) against CL_RF (rows : mapped)</h2>
+<br />
+<table>
+<tr>
+<td> </td>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>Total</th>
+<th>ErrorC</th>
+</tr>
+<tr>
+<th>1</th>
+<td>835</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<th>835</th>
+<th>0</th>
+</tr>
+<tr>
+<th>2</th>
+<td>0</td>
+<td>630</td>
+<td>9</td>
+<td>0</td>
+<td>1</td>
+<td>66</td>
+<td>0</td>
+<th>706</th>
+<th>  0.107649</th>
+</tr>
+<tr>
+<th>3</th>
+<td>0</td>
+<td>31</td>
+<td>813</td>
+<td>32</td>
+<td>8</td>
+<td>0</td>
+<td>81</td>
+<th>965</th>
+<th>  0.157513</th>
+</tr>
+<tr>
+<th>4</th>
+<td>0</td>
+<td>0</td>
+<td>7</td>
+<td>1197</td>
+<td>11</td>
+<td>0</td>
+<td>19</td>
+<th>1234</th>
+<th>  0.029984</th>
+</tr>
+<tr>
+<th>5</th>
+<td>0</td>
+<td>0</td>
+<td>4</td>
+<td>13</td>
+<td>940</td>
+<td>0</td>
+<td>1</td>
+<th>958</th>
+<th>  0.018789</th>
+</tr>
+<tr>
+<th>6</th>
+<td>0</td>
+<td>13</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>259</td>
+<td>0</td>
+<th>272</th>
+<th>  0.047794</th>
+</tr>
+<tr>
+<th>7</th>
+<td>0</td>
+<td>0</td>
+<td>31</td>
+<td>65</td>
+<td>21</td>
+<td>0</td>
+<td>402</td>
+<th>519</th>
+<th>  0.225434</th>
+</tr>
+<tr>
+<th>Total</th>
+<th>835</th>
+<th>674</th>
+<th>864</th>
+<th>1307</th>
+<th>981</th>
+<th>325</th>
+<th>503</th>
+<th>5489</th>
+<td></td>
+</tr>
+<tr>
+<th>ErrorO</th>
+<th>0</th>
+<th>  0.065282</th>
+<th>  0.059028</th>
+<th>  0.084162</th>
+<th>  0.041794</th>
+<th>  0.203077</th>
+<th>  0.200795</th>
+<td></td>
+<th>  0.075241</th>
+</tr>
+</table>
+<br />
+<br />
+<p>ErrorO     = Errors of Omission   (expressed as proportions)
+<br />
+ErrorC     = Errors of Commission (expressed as proportions)</p>
+<p>90% Confidence Interval  =  +/-    0.005857     (  0.069385 -   0.081098)
+<br />
+95% Confidence Interval  =  +/-    0.006978    (  0.068263 -   0.082220)
+<br />
+99% Confidence Interval  =  +/-    0.009186    (  0.066056 -   0.084427)</p>
+<br />
+<br />
+<h2>KAPPA INDEX OF AGREEMENT (KIA)</h2>
+<br />
+<h4>Using CL_RF as the reference image ...</h4>
+<br />
+<table>
+<tr>
+<th>Category</th>
+<th>KIA</th>
+</tr>
+<tr>
+<td>1</td>
+<td>  1.000000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>  0.877283</td>
+</tr>
+<tr>
+<td>3</td>
+<td>  0.813062</td>
+</tr>
+<tr>
+<td>4</td>
+<td>  0.960645</td>
+</tr>
+<tr>
+<td>5</td>
+<td>  0.977122</td>
+</tr>
+<tr>
+<td>6</td>
+<td>  0.949198</td>
+</tr>
+<tr>
+<td>7</td>
+<td>  0.751824</td>
+</tr>
+</table>
+<br />
+<br />
+<h4>VALIDATION</h4>
+<br />
+<table>
+<tr>
+<th>Category</th>
+<th>KIA</th>
+</tr>
+<tr>
+<td>1</td>
+<td>  1.000000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>  0.925082</td>
+</tr>
+<tr>
+<td>3</td>
+<td>  0.928381</td>
+</tr>
+<tr>
+<td>4</td>
+<td>  0.891430</td>
+</tr>
+<tr>
+<td>5</td>
+<td>  0.949369</td>
+</tr>
+<tr>
+<td>6</td>
+<td>  0.786335</td>
+</tr>
+<tr>
+<td>7</td>
+<td>  0.778236</td>
+</tr>
+</table>
+<br />
+<br />
+<p>Overall Kappa =   0.910113</p>
+</body>
+</html>

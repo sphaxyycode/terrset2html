@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titre_page %}{{ titre }} · TerrSet{% endblock %}
+{% block entete %}
+  <p class="surtitre">TerrSet · {{ T("index des rapports") }}</p>
+  <h1>{{ titre }}</h1>
+  <p class="sous-titre">{{ T("{n} exports mis en forme" if rapports|length > 1 else "{n} export mis en forme", n=rapports|length) }}{% if ignores %}{{ T(", {n} fichiers ignorés" if ignores|length > 1 else ", {n} fichier ignoré", n=ignores|length) }}{% endif %}.</p>
+{% endblock %}
+{% block contenu %}
+<section class="bloc" id="b1">
+  <div class="bloc-tete"><h2>{{ T("Rapports") }}</h2>
+  <div class="outils"><button type="button" data-action="png" data-cible="b1" data-nom="index">PNG</button><button type="button" data-action="csv" data-cible="b1" data-nom="index">CSV</button></div></div>
+  <div class="defile">
+  <table class="donnees triable index">
+    <thead><tr>
+      <th scope="col" tabindex="0" aria-sort="none">{{ T("Dossier") }}</th>
+      <th scope="col" tabindex="0" aria-sort="none">{{ T("Module") }}</th>
+      <th scope="col" tabindex="0" aria-sort="none">{{ T("Rapport") }}</th>
+      <th scope="col">{{ T("Chiffres clés") }}</th>
+    </tr></thead>
+    <tbody>
+    {% for x in rapports %}
+      <tr>
+        <td data-v="{{ x.dossier }}">{{ x.dossier or "." }}</td>
+        <td data-v="{{ x.r.module }}"><span class="etiquette">{{ x.r.module }}</span></td>
+        <td data-v="{{ x.r.titre }}"><a href="{{ x.lien }}">{{ x.r.titre }}</a><br><small><code>{{ x.r.fichier }}</code></small></td>
+        <td data-v="">{% for c in x.r.chiffres[:3] %}<span class="mini">{{ c.libelle }}{{ deux_points() }}<strong>{{ c.valeur }}</strong></span>{% endfor %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% if ignores %}
+<details class="bloc"><summary><h2>{{ T("Fichiers ignorés") }}</h2></summary>
+<ul>{% for f, raison in ignores %}<li><code>{{ f }}</code>{{ deux_points() }}{{ raison }}</li>{% endfor %}</ul>
+</details>
+{% endif %}
+{% endblock %}
+{% block pied %}<p>{{ T("Cliquez sur un en-tête pour trier la liste.") }}</p>{% endblock %}

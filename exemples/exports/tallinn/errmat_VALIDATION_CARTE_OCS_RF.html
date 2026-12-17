@@ -1,0 +1,246 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>ErrMat Results</title>
+<style type="text/css">
+BODY { margin: 5em }
+table,th,td
+{
+border:1px solid gray;
+border-collapse:collapse;
+padding: 0.25em 1em;
+text-align:right;
+}
+tr.fitTable
+{
+border: 1px solid gray;
+text-align:center;
+vertical-align:middle;
+}
+td.fitWide{width:100px;}
+.clsCaption {width:310px; text-align:left;}
+.clsStat {width:120px; text-align: left;}
+.Center{text-align: center;}
+.left{text-align: left;}
+.no_borders {border: none}
+</style>
+</head>
+<body>
+<h2>Error Matrix Analysis of VALIDATION (columns : truth) against CARTE_OCS_RF (rows : mapped)</h2>
+<br />
+<table>
+<tr>
+<td> </td>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>Total</th>
+<th>ErrorC</th>
+</tr>
+<tr>
+<th>1</th>
+<td>835</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<th>835</th>
+<th>0</th>
+</tr>
+<tr>
+<th>2</th>
+<td>0</td>
+<td>635</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>55</td>
+<td>0</td>
+<th>691</th>
+<th>  0.081042</th>
+</tr>
+<tr>
+<th>3</th>
+<td>0</td>
+<td>29</td>
+<td>860</td>
+<td>10</td>
+<td>7</td>
+<td>0</td>
+<td>78</td>
+<th>984</th>
+<th>  0.126016</th>
+</tr>
+<tr>
+<th>4</th>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+<td>1234</td>
+<td>0</td>
+<td>0</td>
+<td>13</td>
+<th>1250</th>
+<th>  0.012800</th>
+</tr>
+<tr>
+<th>5</th>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>7</td>
+<td>962</td>
+<td>0</td>
+<td>0</td>
+<th>969</th>
+<th>  0.007224</th>
+</tr>
+<tr>
+<th>6</th>
+<td>0</td>
+<td>10</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>270</td>
+<td>0</td>
+<th>280</th>
+<th>  0.035714</th>
+</tr>
+<tr>
+<th>7</th>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>56</td>
+<td>12</td>
+<td>0</td>
+<td>412</td>
+<th>480</th>
+<th>  0.141667</th>
+</tr>
+<tr>
+<th>Total</th>
+<th>835</th>
+<th>674</th>
+<th>864</th>
+<th>1307</th>
+<th>981</th>
+<th>325</th>
+<th>503</th>
+<th>5489</th>
+<td></td>
+</tr>
+<tr>
+<th>ErrorO</th>
+<th>0</th>
+<th>  0.057864</th>
+<th>  0.004630</th>
+<th>  0.055853</th>
+<th>  0.019368</th>
+<th>  0.169231</th>
+<th>  0.180915</th>
+<td></td>
+<th>  0.051193</th>
+</tr>
+</table>
+<br />
+<br />
+<p>ErrorO     = Errors of Omission   (expressed as proportions)
+<br />
+ErrorC     = Errors of Commission (expressed as proportions)</p>
+<p>90% Confidence Interval  =  +/-    0.004893     (  0.046300 -   0.056087)
+<br />
+95% Confidence Interval  =  +/-    0.005830    (  0.045363 -   0.057024)
+<br />
+99% Confidence Interval  =  +/-    0.007675    (  0.043518 -   0.058868)</p>
+<br />
+<br />
+<h2>KAPPA INDEX OF AGREEMENT (KIA)</h2>
+<br />
+<h4>Using CARTE_OCS_RF as the reference image ...</h4>
+<br />
+<table>
+<tr>
+<th>Category</th>
+<th>KIA</th>
+</tr>
+<tr>
+<td>1</td>
+<td>  1.000000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>  0.907614</td>
+</tr>
+<tr>
+<td>3</td>
+<td>  0.850443</td>
+</tr>
+<tr>
+<td>4</td>
+<td>  0.983200</td>
+</tr>
+<tr>
+<td>5</td>
+<td>  0.991204</td>
+</tr>
+<tr>
+<td>6</td>
+<td>  0.962038</td>
+</tr>
+<tr>
+<td>7</td>
+<td>  0.844042</td>
+</tr>
+</table>
+<br />
+<br />
+<h4>VALIDATION</h4>
+<br />
+<table>
+<tr>
+<th>Category</th>
+<th>KIA</th>
+</tr>
+<tr>
+<td>1</td>
+<td>  1.000000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>  0.933803</td>
+</tr>
+<tr>
+<td>3</td>
+<td>  0.994359</td>
+</tr>
+<tr>
+<td>4</td>
+<td>  0.927677</td>
+</tr>
+<tr>
+<td>5</td>
+<td>  0.976480</td>
+</tr>
+<tr>
+<td>6</td>
+<td>  0.821673</td>
+</tr>
+<tr>
+<td>7</td>
+<td>  0.801749</td>
+</tr>
+</table>
+<br />
+<br />
+<p>Overall Kappa =   0.938791</p>
+</body>
+</html>

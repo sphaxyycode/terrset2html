@@ -1,0 +1,42 @@
+Polices intégrées aux pages produites par terrset2html
+=======================================================
+
+Ces fichiers sont des sous-ensembles (caractères latins et ponctuation
+française) de la famille Latin Modern 2.005, de B. Jackowski et
+J. M. Nowacki (GUST e-foundry), d'après les Computer Modern de
+Donald E. Knuth : la police par défaut de LaTeX.
+
+  t2h-lmroman10-regular.woff2      <- lmroman10-regular.otf
+  t2h-lmroman10-bold.woff2         <- lmroman10-bold.otf
+  t2h-lmroman10-italic.woff2       <- lmroman10-italic.otf
+  t2h-lmromancaps10-regular.woff2  <- lmromancaps10-regular.otf
+  t2h-lmmono10-regular.woff2       <- lmmono10-regular.otf
+
+Licence : GUST Font License (LPPL 1.3c), voir GUST-FONT-LICENSE.txt.
+Comme le demande cette licence pour les œuvres dérivées, les polices
+ont été renommées (« T2H LM Roman », « T2H LM Roman Caps »,
+« T2H LM Mono ») ainsi que leurs fichiers.
+Original : http://www.gust.org.pl/projects/e-foundry/latin-modern/
+
+Fabrication (fontTools) : pyftsubset <fichier>.otf
+  --unicodes="U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+0178,U+02C6,
+  U+02DC,U+2009,U+200A,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,
+  U+2026,U+202F,U+2030,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+FB00-FB04"
+  --layout-features='kern,liga,smcp,c2sc,onum,lnum,tnum,pnum' --flavor=woff2
+puis renommage des noms internes (table name).
+
+Retouche typographique (polices romaines) : l'espace insécable U+00A0
+est ramenée à 1/5 de cadratin (espace fine, comme \, en LaTeX), et les
+espaces fines U+2009 et U+202F pointent sur ce même glyphe. Elle sert
+avant « % » et entre les milliers.
+
+Style Tallinn
+-------------
+  t2h-sans-regular.woff2, t2h-sans-bold.woff2, t2h-sans-italic.woff2
+    <- Carlito-Regular.ttf, Carlito-Bold.ttf, Carlito-Italic.ttf
+
+Sous-ensembles de Carlito (tyPoland Lukasz Dziedzic), police libre aux
+mêmes dimensions que Calibri. Licence : SIL Open Font License 1.1, voir
+OFL.txt. « Carlito » est un nom réservé : la version modifiée s'appelle
+« T2H Sans ».
+Original : https://github.com/googlefonts/carlito

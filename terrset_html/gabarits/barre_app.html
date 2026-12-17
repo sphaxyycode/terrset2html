@@ -1,0 +1,8 @@
+<nav class="barre-app" aria-label="{{ T("Application terrset2html") }}">
+  <a class="marque" href="{{ app.racine }}">terrset2html</a>
+  {% if not app.accueil %}<a href="{{ app.racine }}">{{ T("← Mettre en forme un autre export") }}</a>{% endif %}
+  <span class="langues" role="group" aria-label="{{ T("Langue") }}">
+    {% for code, nom in app.langues.items() %}<a href="?langue={{ code }}" lang="{{ code }}" hreflang="{{ code }}" title="{{ nom }}"{% if code == langue() %} aria-current="true"{% endif %}>{{ code|upper }}</a>{% endfor %}
+  </span>
+  {% if app.telecharger %}<a class="action" href="{{ app.telecharger }}" download="{{ app.nom }}">{{ T("Tout enregistrer (.zip)") if app.zip else T("Enregistrer la page (.html)") }}</a>{% endif %}
+</nav>

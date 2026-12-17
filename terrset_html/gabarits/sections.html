@@ -1,0 +1,85 @@
+{% macro cellule(c, num=False, balise="td") -%}
+<{{ balise }}{% if num %} class="num"{% endif %} data-v="{{ c.v|brut }}"{% if c.alerte %} data-alerte{% endif %}>
+{%- if c.couleur and not c.barre %}<span class="pastille" style="background:{{ c.couleur }}"></span>{% endif -%}
+{{ c.t }}
+{%- if c.barre is defined and c.barre is not none %}<span class="barre" aria-hidden="true"><i style="width:{{ '%.1f'|format(c.barre * 100) }}%;background:{{ c.couleur or '#2F6F8F' }}"></i></span>{% endif -%}
+{%- if c.jauge is defined and c.jauge is not none %}<span class="jauge" aria-hidden="true"><i style="width:{{ '%.1f'|format(c.jauge * 100) }}%"></i></span>{% endif -%}
+</{{ balise }}>
+{%- endmacro %}
+
+{% macro entete_classe(e) -%}
+<span class="pastille" style="background:{{ e.couleur }}"></span>{{ e.t }}
+{%- endmacro %}
+
+{% macro outils(s, n, transposable=False, csv=True) -%}
+{% set nom = (r.fichier|radical ~ "_" if r is defined and r.fichier else "") ~ s.id %}
+<div class="outils">
+  {% if transposable %}<button type="button" data-action="transposer" data-cible="b{{ n }}" title="{{ T("Échanger lignes et colonnes") }}">{{ T("Transposer") }}</button>{% endif %}
+  <button type="button" data-action="png" data-cible="b{{ n }}" data-nom="{{ nom }}" title="{{ T("Télécharger en image PNG") }}">PNG</button>
+  {% if csv %}<button type="button" data-action="csv" data-cible="b{{ n }}" data-nom="{{ nom }}" title="{{ T("Télécharger le tableau en CSV") }}">CSV</button>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro tableau(s, n) -%}
+<div class="defile">
+<table class="donnees{% if s.triable %} triable{% endif %}">
+  <thead><tr>
+  {% for c in s.colonnes %}<th scope="col"{% if c.num %} class="num"{% endif %}{% if s.triable %} tabindex="0" aria-sort="none"{% endif %}>{{ c.libelle }}</th>{% endfor %}
+  </tr></thead>
+  <tbody>
+  {% for l in s.lignes %}<tr>{% for c in l %}{{ cellule(c, s.colonnes[loop.index0].num if loop.index0 < s.colonnes|length else False) }}{% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+  {% if s.pied %}<tfoot>
+  {% for l in s.pied %}<tr>{% for c in l %}{{ cellule(c, s.colonnes[loop.index0].num if loop.index0 < s.colonnes|length else False) }}{% endfor %}</tr>{% endfor %}
+  </tfoot>{% endif %}
+</table>
+</div>
+{%- endmacro %}
+
+{% macro matrice(s, n) -%}
+{% for v in s.vues %}
+<div class="vue" data-vue="{{ v.nom }}"{% if not loop.first %} hidden{% endif %}>
+<p class="legende-vue">{{ v.libelle }}</p>
+<figure class="figure-matrice">{{ figure_matrice(v, s) }}</figure>
+<details class="detail-matrice"><summary>{{ T("Tableau détaillé : effectifs, totaux et erreurs") if v.entetes_fin|length > 1 else T("Tableau détaillé : effectifs, totaux") }}</summary>
+<div class="defile">
+<table class="matrice">
+  <thead>
+    <tr><th class="coin"></th><th class="axe" colspan="{{ v.entetes|length }}">{{ v.axe_colonnes }} →</th>{% if v.entetes_fin %}<th colspan="{{ v.entetes_fin|length }}"></th>{% endif %}</tr>
+    <tr><th class="axe axe-l">{{ v.axe_lignes }} ↓</th>
+    {% for e in v.entetes %}<th scope="col" data-c="{{ loop.index0 }}" title="{{ e.t }}"><span class="pastille" style="background:{{ e.couleur }}"></span>{{ e.court }}</th>{% endfor %}
+    {% for f in v.entetes_fin %}<th scope="col" class="fin">{{ f }}</th>{% endfor %}</tr>
+  </thead>
+  <tbody>
+  {% for l in v.lignes %}<tr><th scope="row" data-l="{{ loop.index0 }}">{{ entete_classe(l.entete) }}</th>
+    {%- for c in l.cellules %}<td class="cell{% if c.diag %} diag{% endif %}" data-l="{{ c.l }}" data-c="{{ c.c }}" data-v="{{ c.v|brut }}" data-info="{{ c.info }}">{{ c.t }}</td>{% endfor -%}
+    {%- for f in l.fin %}{{ cellule(f, True) }}{% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+  <tfoot>
+  {% for p in v.pied %}<tr><th scope="row">{{ p.libelle }}</th>{% for c in p.cellules %}{{ cellule(c, True) }}{% endfor %}</tr>{% endfor %}
+  </tfoot>
+</table>
+</div>
+</details>
+</div>
+{% endfor %}
+{%- endmacro %}
+
+{% macro section(s, n) -%}
+{% if s.replie %}<details class="bloc" id="b{{ n }}"><summary><h2>{{ s.titre }}</h2></summary>{% else %}<section class="bloc" id="b{{ n }}">{% endif %}
+  {% if not s.replie %}<div class="bloc-tete">{% if s.titre %}<h2>{{ s.titre }}</h2>{% endif %}
+  {% if s.type in ("tableau", "matrice") %}{{ outils(s, n, s.type == "matrice" and s.vues|length > 1) }}
+  {% elif s.type in ("courbe", "parametres") %}{{ outils(s, n, csv=False) }}{% endif %}</div>
+  {% else %}{% if s.type == "tableau" %}{{ outils(s, n) }}{% endif %}{% endif %}
+  {% if s.type == "tableau" %}{{ tableau(s, n) }}
+  {% elif s.type == "matrice" %}{{ matrice(s, n) }}
+  {% elif s.type == "parametres" %}
+  <dl class="parametres">{% for k, v in s["items"] %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl>
+  {% elif s.type == "courbe" %}<figure class="figure">{{ s.svg }}</figure>
+  {% elif s.type == "texte" %}{% for p in s.paragraphes %}<p>{{ p }}</p>{% endfor %}
+  {% endif %}
+  {% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
+{% if s.replie %}</details>{% else %}</section>{% endif %}
+{%- endmacro %}
